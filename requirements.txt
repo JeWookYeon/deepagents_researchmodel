@@ -1,0 +1,4 @@
+deepagents
+langchain[openai]
+pydantic>=2.0
+python-dotenv
