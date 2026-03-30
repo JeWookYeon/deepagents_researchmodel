@@ -1,4 +1,6 @@
-from typing import Optional, List
+from __future__ import annotations
+
+from typing import Any, Optional, List, Dict
 from pydantic import BaseModel, Field
 
 
@@ -41,7 +43,21 @@ class ScenarioCandidate(BaseModel):
 
 class RunState(BaseModel):
     run_id: str
+
     dataset_files: List[str] = Field(default_factory=list)
     policy_files: List[str] = Field(default_factory=list)
     scenario_files: List[str] = Field(default_factory=list)
     report_files: List[str] = Field(default_factory=list)
+
+    catalogs: List[Dict[str, Any]] = Field(default_factory=list)
+    raw_catalogs: List[Dict[str, Any]] = Field(default_factory=list)
+    policies: List[Dict[str, Any]] = Field(default_factory=list)
+    scenarios: List[Dict[str, Any]] = Field(default_factory=list)
+    analyses: List[Dict[str, Any]] = Field(default_factory=list)
+
+    report_path: Optional[str] = None
+    catalog_debug: Dict[str, Any] = Field(default_factory=dict)
+    policy_debug: Dict[str, Any] = Field(default_factory=dict)
+    debug: Dict[str, Any] = Field(default_factory=dict)
+    tool_trace: List[Dict[str, Any]] = Field(default_factory=list)
+    tool_failures: Dict[str, Any] = Field(default_factory=dict)

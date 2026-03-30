@@ -3,11 +3,12 @@ from pathlib import Path
 from deepagents import create_deep_agent
 
 from middleware_research_state import ResearchStateMiddleware
-from tools import (
+from state import ResearchState
+from agent_tools import (
     collect_data_catalogs,
     collect_policy_events,
     generate_scenarios,
-    run_simple_analysis,
+    run_top_scenario_analysis,
     save_report,
 )
 
@@ -26,7 +27,7 @@ def build_agent():
             collect_data_catalogs,
             collect_policy_events,
             generate_scenarios,
-            run_simple_analysis,
+            run_top_scenario_analysis,
             save_report,
         ],
         middleware=[
